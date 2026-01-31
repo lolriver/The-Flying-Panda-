@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1769878203961",
+    "country": "asdadad",
+    "city": "asdadads",
+    "visaType": "Tourist",
+    "status": "Expired",
+    "createdAt": "2026-01-31T16:50:03.961Z"
+  },
+  {
+    "id": "1769881627576",
+    "country": "jbgikg",
+    "city": "hkcuv",
+    "visaType": "Business",
+    "status": "Booked",
+    "createdAt": "2026-01-31T17:47:07.576Z"
+  }
+]
