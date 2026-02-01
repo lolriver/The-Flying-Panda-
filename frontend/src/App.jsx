@@ -4,6 +4,8 @@ import './App.css';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/alerts';
 
+import { COUNTRIES_DATA } from './constants';
+
 function App() {
   const [alerts, setAlerts] = useState([]);
   const [filterCountry, setFilterCountry] = useState('');
@@ -40,8 +42,22 @@ function App() {
     fetchAlerts();
   }, [filterCountry, filterStatus]);
 
+  const validateForm = () => {
+    if (!newAlert.country) {
+      showToast('Please select a country', 'error');
+      return false;
+    }
+    if (!newAlert.city) {
+      showToast('Please select a city', 'error');
+      return false;
+    }
+    return true;
+  };
+
   const handleCreate = async (e) => {
     e.preventDefault();
+    if (!validateForm()) return;
+
     try {
       await axios.post(API_URL, newAlert);
       setNewAlert({ country: '', city: '', visaType: 'Tourist' });
@@ -102,23 +118,30 @@ function App() {
           <form onSubmit={handleCreate}>
             <div className="form-group">
               <label>Country</label>
-              <input
-                type="text"
+              <select
                 value={newAlert.country}
-                onChange={(e) => setNewAlert({ ...newAlert, country: e.target.value })}
+                onChange={(e) => setNewAlert({ ...newAlert, country: e.target.value, city: '' })}
                 required
-                placeholder="e.g. France"
-              />
+              >
+                <option value="">Select Country</option>
+                {Object.keys(COUNTRIES_DATA).map(country => (
+                  <option key={country} value={country}>{country}</option>
+                ))}
+              </select>
             </div>
             <div className="form-group">
               <label>City</label>
-              <input
-                type="text"
+              <select
                 value={newAlert.city}
                 onChange={(e) => setNewAlert({ ...newAlert, city: e.target.value })}
                 required
-                placeholder="e.g. Paris"
-              />
+                disabled={!newAlert.country}
+              >
+                <option value="">Select City</option>
+                {newAlert.country && COUNTRIES_DATA[newAlert.country].map(city => (
+                  <option key={city} value={city}>{city}</option>
+                ))}
+              </select>
             </div>
             <div className="form-group">
               <label>Visa Type</label>

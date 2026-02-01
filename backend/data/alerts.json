@@ -14,5 +14,21 @@
     "visaType": "Business",
     "status": "Booked",
     "createdAt": "2026-01-31T17:47:07.576Z"
+  },
+  {
+    "id": "1769939264689",
+    "country": "United Kingdom",
+    "city": "Edinburgh",
+    "visaType": "Tourist",
+    "status": "Active",
+    "createdAt": "2026-02-01T09:47:44.689Z"
+  },
+  {
+    "id": "1769939507937",
+    "country": "Japan",
+    "city": "Tokyo",
+    "visaType": "Tourist",
+    "status": "Expired",
+    "createdAt": "2026-02-01T09:51:47.937Z"
   }
 ]
